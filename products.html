@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sản phẩm - Minio</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">MINIO</a>
+      <nav class="nav-links">
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a>
+        <span id="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="toolbar">
+      <input id="search-input" type="text" placeholder="Tìm sản phẩm..." />
+      <select id="category-filter">
+        <option value="">Tất cả danh mục</option>
+        <option value="sach">Sách</option>
+        <option value="phu-kien">Phụ kiện</option>
+      </select>
+      <select id="sort-select">
+        <option value="">Sắp xếp mặc định</option>
+        <option value="asc">Giá tăng dần</option>
+        <option value="desc">Giá giảm dần</option>
+      </select>
+    </div>
+    <div id="products-list" class="grid-4">
+      <div class="state-box">Đang tải sản phẩm...</div>
+    </div>
+  </main>
+  <script type="module" src="js/products.js"></script>
+</body>
+</html>
