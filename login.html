@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - Minio</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">MINIO</a>
+      <nav class="nav-links"><a href="products.html">Sản phẩm</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="auth-card">
+      <h2>Đăng nhập</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" required />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <div id="login-error" class="error-msg"></div>
+        <button type="submit" class="btn" style="width:100%;">Đăng nhập</button>
+      </form>
+      <p style="text-align:center; margin-top:16px;">
+        Chưa có tài khoản? <a href="register.html" style="color:var(--accent);">Đăng ký</a>
+      </p>
+    </div>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
