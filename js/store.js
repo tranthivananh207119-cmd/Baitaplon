@@ -6,7 +6,7 @@ export const STORAGE_KEYS = {
   ORDERS: "minio_demo_orders"
 };
 
-export const FALLBACK_IMG = "https://placehold.co/600x450/f1f3f5/666666?text=MINIO+Store";
+export const FALLBACK_IMG = "https://placehold.co/600x450/f1f3f5/666666?text=OC+Sen+Shop";
 
 export const DEFAULT_PRODUCTS = [
   { id: "sp-1", userId: "demo-owner", name: "Sách: Lối Sống Tối Giản", price: 98000, category: "sach", image: "images/2-13-1024x1024.jpeg", description: "Cuốn sách nhỏ gọn giúp bạn sắp xếp lại không gian sống, bàn làm việc và tâm trí theo phong cách tối giản Nhật Bản." },
