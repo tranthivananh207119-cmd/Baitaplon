@@ -1,7 +1,4 @@
 
-/* =====================================
-   1. BIẾN MÀU VÀ CẤU HÌNH CHUNG
-===================================== */
 :root {
   --primary: #1a1a1a;
   --accent: #d9534f;
@@ -13,9 +10,6 @@
   --radius: 8px;
 }
 
-/* =====================================
-   2. RESET CSS
-===================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -53,9 +47,6 @@ img {
   min-width: 0;
 }
 
-/* =====================================
-   3. CONTAINER
-===================================== */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -63,9 +54,6 @@ img {
   padding: 0 16px;
 }
 
-/* =====================================
-   4. HEADER - FULL WIDTH
-===================================== */
 .site-header {
   width: 100%;
   flex-shrink: 0;
@@ -118,9 +106,6 @@ img {
   flex-wrap: wrap;
 }
 
-/* =====================================
-   5. MAIN - FULL WIDTH
-===================================== */
 main {
   width: 100%;
   max-width: none;
@@ -129,7 +114,7 @@ main {
   padding: 0;
 }
 
-/* Nền ảnh chung cho phần thân */
+
 #main-content {
   width: 100%;
   max-width: none;
@@ -141,7 +126,7 @@ main {
   background-repeat: no-repeat;
 }
 
-/* Các khung nội dung */
+
 #main-content .panel {
   background: rgba(255, 255, 255, 0.82);
   border: none;
@@ -150,9 +135,7 @@ main {
   margin-bottom: 25px;
 }
 
-/* =====================================
-   6. TRANG ĐĂNG NHẬP / ĐĂNG KÝ
-===================================== */
+
 .login-main,
 .register-main {
   width: 100%;
@@ -180,9 +163,6 @@ main {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-/* =====================================
-   7. BUTTON
-===================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -227,9 +207,6 @@ main {
   font-size: 0.85rem;
 }
 
-/* =====================================
-   8. BADGE
-===================================== */
 .badge {
   background: var(--accent);
   color: #fff;
@@ -240,18 +217,11 @@ main {
   font-weight: 700;
 }
 
-/* =====================================
-   9. GRID SẢN PHẨM
-===================================== */
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
-
-/* =====================================
-   10. THÔNG BÁO
-===================================== */
 .state-box {
   text-align: center;
   padding: 40px 16px;
@@ -287,10 +257,6 @@ main {
 .toast.error {
   background: var(--accent);
 }
-
-/* =====================================
-   11. MODAL
-===================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -332,9 +298,6 @@ main {
   gap: 10px;
 }
 
-/* =====================================
-   12. FOOTER - FULL WIDTH
-===================================== */
 .site-footer {
   width: 100%;
   flex-shrink: 0;
@@ -413,22 +376,53 @@ main {
   color: #0f0101;
   font-size: 15px;
 }
-.hero {
-    background-image: url("../images/958084438_1181261654615705_927055645679549157_n.png");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: #fffaf2;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 56px 24px;
-    text-align: center;
-    margin-bottom: 36px;
+
+
+.account-menu {
+  position: relative;
+  display: inline-block;
 }
 
-/* =====================================
-   13. RESPONSIVE
-===================================== */
+.account-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 180px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  padding: 6px;
+  z-index: 50;
+}
+
+.account-dropdown.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.account-logout {
+  color: #c62828;
+}
 @media (max-width: 1024px) {
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);

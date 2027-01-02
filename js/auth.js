@@ -1,74 +1,207 @@
-import { STORAGE_KEYS, FALLBACK_IMG, readJSON, writeJSON, formatVND, getCategoryLabel, getCurrentUser, getProducts, showToast, updateCartBadge } from "./store.js";
+import { auth, db } from "./firebase-config.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { STORAGE_KEYS, writeJSON, updateCartBadge, showToast } from "./store.js";
 
-function updateAuthUI() {
-  const authArea = document.getElementById("auth-area");
-  updateCartBadge();
-  if (!authArea) return;
-  const user = getCurrentUser();
-  if (user) {
-    authArea.innerHTML = `<a href="orders.html">Đơn hàng</a><button id="logout-btn" class="btn btn-outline btn-sm">Đăng xuất</button>`;
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
-      showToast("Đã đăng xuất.");
-      window.location.href = "index.html";
-    });
-  } else {
-    authArea.innerHTML = `<a href="login.html" class="btn btn-sm">Đăng nhập</a>`;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let outsideClickBound = false;
+
+function escapeHTML(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function setError(el, msg) {
+  if (!el) return;
+  el.textContent = msg || "";
+  el.style.display = msg ? "block" : "none";
+}
+
+function mapAuthError(code) {
+  switch (code) {
+    case "auth/invalid-email":
+      return "Email không đúng định dạng.";
+    case "auth/email-already-in-use":
+      return "Email này đã được đăng ký.";
+    case "auth/weak-password":
+      return "Mật khẩu quá yếu (tối thiểu 6 ký tự).";
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Sai email hoặc mật khẩu.";
+    case "auth/too-many-requests":
+      return "Thử quá nhiều lần, vui lòng đợi rồi thử lại.";
+    default:
+      return "Có lỗi xác thực xảy ra, vui lòng thử lại.";
   }
 }
 
-const featuredEl = document.getElementById("featured-products");
-if (featuredEl) {
-  const products = getProducts().slice(0, 4);
-  featuredEl.innerHTML = products.length
-    ? products.map((p) => `<a href="detail.html?id=${p.id}" class="product-card"><img src="${p.image || FALLBACK_IMG}" alt="${p.name}" onerror="this.src='${FALLBACK_IMG}'" /><span class="product-category-tag">${getCategoryLabel(p.category)}</span><div class="product-title">${p.name}</div><div class="product-price">${formatVND(p.price)}</div></a>`).join("")
-    : `<div class="state-box">Chưa có sản phẩm nổi bật.</div>`;
+function redirectAfterToast(url, delay = 600) {
+  setTimeout(() => {
+    window.location.href = url;
+  }, delay);
 }
 
-const loginForm = document.getElementById("login-form");
-if (loginForm) {
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("login-email").value.trim().toLowerCase();
-    const password = document.getElementById("login-password").value;
-    const errEl = document.getElementById("login-error");
-    errEl.textContent = "";
-    if (!email || !email.includes("@") || password.length < 6) {
-      errEl.textContent = "Vui lòng nhập đúng email và mật khẩu (>= 6 ký tự).";
-      return;
+export function initAuthHeader() {
+  const authArea = document.getElementById("auth-area");
+  if (!authArea) return;
+
+  if (!outsideClickBound) {
+    document.addEventListener("click", (e) => {
+      const currentAuthArea = document.getElementById("auth-area");
+      const dropdown = document.getElementById("account-dropdown");
+      const toggleBtn = document.getElementById("btn-account-toggle");
+      if (!currentAuthArea || !dropdown) return;
+      if (!currentAuthArea.contains(e.target)) {
+        dropdown.classList.remove("open");
+        toggleBtn?.setAttribute("aria-expanded", "false");
+      }
+    });
+    outsideClickBound = true;
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const displayName = user.displayName || user.email?.split("@")[0] || "Thành viên";
+      writeJSON(STORAGE_KEYS.CURRENT_USER, {
+        uid: user.uid,
+        email: user.email,
+        fullName: displayName
+      });
+
+      authArea.innerHTML = `
+        <div class="account-menu">
+          <button type="button" id="btn-account-toggle" class="btn btn-outline btn-sm account-trigger" aria-expanded="false">
+            ${escapeHTML(displayName)} ▾
+          </button>
+          <div id="account-dropdown" class="account-dropdown" role="menu">
+            <a href="orders.html" class="account-item" role="menuitem">Quản lý đơn hàng</a>
+            <button type="button" id="btn-logout" class="account-item account-logout" role="menuitem">Đăng xuất</button>
+          </div>
+        </div>
+      `;
+
+      const toggleBtn = document.getElementById("btn-account-toggle");
+      const dropdown = document.getElementById("account-dropdown");
+
+      toggleBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = dropdown?.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.getElementById("btn-logout")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          await signOut(auth);
+          localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+          showToast("Đã đăng xuất.");
+          redirectAfterToast("index.html", 400);
+        } catch {
+          btn.disabled = false;
+          showToast("Không thể đăng xuất, thử lại nhé.", true);
+        }
+      });
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      authArea.innerHTML = `
+        <a href="login.html" class="btn btn-outline btn-sm">Đăng nhập</a>
+      `;
     }
-    const found = readJSON(STORAGE_KEYS.USERS, []).find((u) => u.email === email && u.password === password);
-    if (!found) {
-      errEl.textContent = "Email hoặc mật khẩu không chính xác. (Bạn có thể đăng ký tài khoản mới!)";
-      return;
-    }
-    writeJSON(STORAGE_KEYS.CURRENT_USER, { uid: found.uid, name: found.name, email: found.email });
-    showToast(`Chào mừng ${found.name} quay lại!`);
-    window.location.href = "index.html";
   });
 }
 
-const registerForm = document.getElementById("register-form");
-if (registerForm) {
-  registerForm.addEventListener("submit", (e) => {
+function bindRegisterForm() {
+  const form = document.getElementById("register-form");
+  if (!form) return;
+  const errEl = document.getElementById("reg-error");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("reg-name").value.trim();
-    const email = document.getElementById("reg-email").value.trim().toLowerCase();
-    const password = document.getElementById("reg-password").value;
-    const confirm = document.getElementById("reg-confirm").value;
-    const errEl = document.getElementById("reg-error");
-    errEl.textContent = "";
-    if (!name || !email.includes("@")) return (errEl.textContent = "Họ tên hoặc email không hợp lệ.");
-    if (password.length < 6 || password !== confirm) return (errEl.textContent = "Mật khẩu phải >= 6 ký tự và khớp nhau.");
-    const users = readJSON(STORAGE_KEYS.USERS, []);
-    if (users.some((u) => u.email === email)) return (errEl.textContent = "Email này đã được đăng ký.");
-    const newUser = { uid: "u-" + Date.now(), name, email, password, createdAt: new Date().toISOString() };
-    users.push(newUser);
-    writeJSON(STORAGE_KEYS.USERS, users);
-    writeJSON(STORAGE_KEYS.CURRENT_USER, { uid: newUser.uid, name: newUser.name, email: newUser.email });
-    showToast("Đăng ký tài khoản thành công!");
-    window.location.href = "index.html";
+    setError(errEl, "");
+
+    const name = document.getElementById("reg-name")?.value.trim() || "";
+    const email = document.getElementById("reg-email")?.value.trim() || "";
+    const password = document.getElementById("reg-password")?.value || "";
+    const confirm = document.getElementById("reg-confirm")?.value || "";
+
+    if (!name) return setError(errEl, "Vui lòng nhập họ tên.");
+    if (!EMAIL_REGEX.test(email)) return setError(errEl, "Email không hợp lệ.");
+    if (password.length < 6) return setError(errEl, "Mật khẩu phải có ít nhất 6 ký tự.");
+    if (password !== confirm) return setError(errEl, "Mật khẩu xác nhận không khớp.");
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(cred.user, { displayName: name });
+
+      try {
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          fullName: name,
+          email,
+          role: "customer",
+          createdAt: serverTimestamp()
+        });
+      } catch (fsErr) {
+        console.error("Firestore users write failed:", fsErr);
+        showToast("Tạo tài khoản xong nhưng lưu hồ sơ Firestore lỗi.", true);
+      }
+
+      showToast("Đăng ký thành công!");
+      redirectAfterToast("index.html");
+    } catch (err) {
+      setError(errEl, mapAuthError(err.code));
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 
-updateAuthUI();
+function bindLoginForm() {
+  const form = document.getElementById("login-form");
+  if (!form) return;
+  const errEl = document.getElementById("login-error");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setError(errEl, "");
+
+    const email = document.getElementById("login-email")?.value.trim() || "";
+    const password = document.getElementById("login-password")?.value || "";
+
+    if (!EMAIL_REGEX.test(email)) return setError(errEl, "Email không hợp lệ.");
+    if (!password) return setError(errEl, "Vui lòng nhập mật khẩu.");
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      showToast("Đăng nhập thành công!");
+      redirectAfterToast("index.html");
+    } catch (err) {
+      setError(errEl, mapAuthError(err.code));
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
+updateCartBadge();
+initAuthHeader();
+bindRegisterForm();
+bindLoginForm();

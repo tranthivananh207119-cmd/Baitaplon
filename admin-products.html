@@ -8,8 +8,29 @@
 <body>
   <header class="site-header"><div class="container navbar"><a href="index.html" class="logo">Ốc sên shop</a><nav class="nav-links"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="admin-products.html" class="active">Quản lý SP</a><a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a><span id="auth-area" class="auth-area"></span></nav></div></header>
   <main class="container" id="main-content">
-    <div class="panel"><h2 id="admin-form-title" style="margin-bottom:18px;">Thêm / Sửa sản phẩm</h2><form id="admin-product-form" class="form-grid"><div class="form-group"><label for="p-name">Tên sản phẩm</label><input id="p-name" required /></div><div class="form-group"><label for="p-price">Giá (VNĐ)</label><input id="p-price" type="number" min="1000" required /></div><div class="form-group"><label for="p-category">Danh mục</label><select id="p-category"><option value="sach">Sách</option><option value="phu-kien">Phụ kiện</option></select></div><div class="form-group"><label for="p-image">Link ảnh (tùy chọn)</label><input id="p-image" placeholder="https://..." /></div><div class="form-group full"><label for="p-desc">Mô tả</label><textarea id="p-desc" rows="2"></textarea></div><div class="full" style="display:flex;gap:10px;"><button type="submit" class="btn" id="admin-save-btn">Lưu sản phẩm</button><button type="button" class="btn btn-outline" id="admin-cancel-btn" style="display:none;">Hủy sửa</button></div></form></div>
-    <div class="panel"><h2 style="margin-bottom:18px;">Sản phẩm của tôi</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Tên sản phẩm</th><th>Giá</th><th>Danh mục</th><th>Thao tác</th></tr></thead><tbody id="admin-products-body"></tbody></table></div></div>
+    <div class="panel"><h2 id="admin-form-title" style="margin-bottom:18px;">Thêm / Sửa sản phẩm</h2>
+      <form id="admin-product-form" class="form-grid"><div class="form-group"><label for="p-name">Tên sản phẩm</label><input id="p-name" required /></div><div class="form-group"><label for="p-price">Giá (VNĐ)</label><input id="p-price" type="number" min="1000" required /></div><div class="form-group"><label for="p-category">Danh mục</label><select id="p-category"><option value="sach">Sách</option><option value="phu-kien">Phụ kiện</option></select></div>
+        <div class="form-group">
+  <label for="p-image-file">Chọn ảnh sản phẩm</label>
+  <input
+    id="p-image-file"
+    type="file"
+    accept="image/*"
+  />
+  <div style="margin-top:10px;">
+    <img
+      id="p-image-preview"
+      src="https://placehold.co/300x200?text=Chon+anh"
+      alt="Ảnh xem trước"
+      style="width:180px;height:120px;object-fit:cover;border-radius:8px;"
+    />
+  </div>
+</div>
+        <div class="form-group full"><label for="p-desc">Mô tả</label><textarea id="p-desc" rows="2"></textarea></div><div class="full" style="display:flex;gap:10px;"><button type="submit" class="btn" id="admin-save-btn">Lưu sản phẩm</button><button type="button" class="btn btn-outline" id="admin-cancel-btn" style="display:none;">Hủy sửa</button></div></form></div>
+    <div class="panel"><h2 style="margin-bottom:18px;">Sản phẩm của tôi</h2>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Tên sản phẩm</th><th>Giá</th><th>Danh mục</th><th>Thao tác</th></tr></thead>
+        <tbody id="admin-products-body"></tbody></table></div></div>
   </main>
   <footer class="site-footer">© 2027 MINIO Store</footer>
   <script type="module" src="js/auth.js"></script><script type="module" src="js/orders.js"></script>
