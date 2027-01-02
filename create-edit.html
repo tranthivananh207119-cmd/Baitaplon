@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thêm / Sửa sản phẩm — ỐC Sên Shop</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/orders.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">ỐC Sên Shop</a>
+      <nav class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="manage.html" class="active">Quản lý SP</a>
+        <a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a>
+        <span id="auth-area" class="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <a href="manage.html" class="btn btn-outline btn-sm" style="margin-bottom:16px;">← Quay lại quản lý</a>
+
+      <div class="panel">
+        <h2 id="form-title" style="margin-bottom:18px;">Thêm sản phẩm mới</h2>
+
+        <form id="product-form" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="p-name">Tên sản phẩm</label>
+            <input type="text" id="p-name" placeholder="Nhập tên sản phẩm" />
+          </div>
+
+          <div class="form-group">
+            <label for="p-price">Giá (VNĐ)</label>
+            <input type="number" id="p-price" min="1000" placeholder="Ví dụ: 65000" />
+          </div>
+
+          <div class="form-group">
+            <label for="p-category">Danh mục</label>
+            <select id="p-category">
+              <option value="sach">Sách</option>
+              <option value="phu-kien">Phụ kiện</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="p-image">Link ảnh (URL hoặc images/...)</label>
+            <input type="text" id="p-image" placeholder="Để trống nếu chưa có ảnh" />
+          </div>
+
+          <div class="form-group full">
+            <label for="p-desc">Mô tả</label>
+            <textarea id="p-desc" rows="3" placeholder="Mô tả ngắn về sản phẩm"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label style="display:flex;align-items:center;gap:8px;">
+              <input type="checkbox" id="p-featured" style="width:auto;" />
+              Sản phẩm nổi bật (hiện ở trang chủ)
+            </label>
+          </div>
+
+          <div class="full">
+            <div id="form-error" class="error-msg"></div>
+            <button type="submit" id="save-btn" class="btn">Thêm sản phẩm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2027 ỐC Sên Shop</div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/create-edit.js"></script>
+</body>
+</html>
