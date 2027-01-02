@@ -1,45 +1,17 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản lý sản phẩm - Minio</title>
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/orders.css" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý sản phẩm — MINIO Store</title>
+  <link rel="stylesheet" href="css/global.css" /><link rel="stylesheet" href="css/auth.css" /><link rel="stylesheet" href="css/shop.css" /><link rel="stylesheet" href="css/orders.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="logo">MINIO</a>
-      <nav class="nav-links"><a href="products.html">Xem cửa hàng</a><a href="orders.html">Đơn hàng</a></nav>
-    </div>
-  </header>
+  <header class="site-header"><div class="container navbar"><a href="index.html" class="logo">MINIO</a><nav class="nav-links"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="admin-products.html" class="active">Quản lý SP</a><a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a><span id="auth-area" class="auth-area"></span></nav></div></header>
   <main class="container">
-    <div class="panel">
-      <h2 style="margin-bottom:16px;">Thêm / Sửa sản phẩm</h2>
-      <form id="admin-product-form" class="form-grid">
-        <div><label>Tên sản phẩm</label><input id="p-name" required style="width:100%; padding:10px;" /></div>
-        <div><label>Giá (VNĐ)</label><input id="p-price" type="number" required style="width:100%; padding:10px;" /></div>
-        <div>
-          <label>Danh mục</label>
-          <select id="p-category" style="width:100%; padding:10px;">
-            <option value="sach">Sách</option>
-            <option value="phu-kien">Phụ kiện</option>
-          </select>
-        </div>
-        <div><label>Link ảnh</label><input id="p-image" style="width:100%; padding:10px;" /></div>
-        <div class="full"><label>Mô tả</label><input id="p-desc" style="width:100%; padding:10px;" /></div>
-        <div class="full"><button type="submit" class="btn">Lưu sản phẩm</button></div>
-      </form>
-    </div>
-    <div class="panel">
-      <h2 style="margin-bottom:16px;">Sản phẩm của tôi</h2>
-      <table class="data-table">
-        <thead><tr><th>Tên</th><th>Giá</th><th>Danh mục</th><th>Thao tác</th></tr></thead>
-        <tbody id="admin-products-body"></tbody>
-      </table>
-    </div>
+    <div class="panel"><h2 id="admin-form-title" style="margin-bottom:18px;">Thêm / Sửa sản phẩm</h2><form id="admin-product-form" class="form-grid"><div class="form-group"><label for="p-name">Tên sản phẩm</label><input id="p-name" required /></div><div class="form-group"><label for="p-price">Giá (VNĐ)</label><input id="p-price" type="number" min="1000" required /></div><div class="form-group"><label for="p-category">Danh mục</label><select id="p-category"><option value="sach">Sách</option><option value="phu-kien">Phụ kiện</option></select></div><div class="form-group"><label for="p-image">Link ảnh (tùy chọn)</label><input id="p-image" placeholder="https://..." /></div><div class="form-group full"><label for="p-desc">Mô tả</label><textarea id="p-desc" rows="2"></textarea></div><div class="full" style="display:flex;gap:10px;"><button type="submit" class="btn" id="admin-save-btn">Lưu sản phẩm</button><button type="button" class="btn btn-outline" id="admin-cancel-btn" style="display:none;">Hủy sửa</button></div></form></div>
+    <div class="panel"><h2 style="margin-bottom:18px;">Sản phẩm của tôi</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Tên sản phẩm</th><th>Giá</th><th>Danh mục</th><th>Thao tác</th></tr></thead><tbody id="admin-products-body"></tbody></table></div></div>
   </main>
-  <script type="module" src="js/orders.js"></script>
+  <footer class="site-footer">© 2027 MINIO Store</footer>
+  <script type="module" src="js/auth.js"></script><script type="module" src="js/orders.js"></script>
 </body>
 </html>

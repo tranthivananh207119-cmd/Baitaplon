@@ -1,41 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minio Store - Trang chủ</title>
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/auth.css" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINIO Store — Trang chủ</title>
+<link rel="stylesheet" href="css/global.css" />
+<link rel="stylesheet" href="css/auth.css" />
+<link rel="stylesheet" href="css/shop.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="logo">MINIO</a>
-      <nav class="nav-links">
-        <a href="index.html">Trang chủ</a>
-        <a href="products.html">Sản phẩm</a>
-        <a href="admin-products.html">Quản lý</a>
-        <a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a>
-        <span id="auth-area"></span>
-      </nav>
-    </div>
-  </header>
-
+  <header class="site-header"><div class="container navbar"><a href="index.html" class="logo">MINIO</a><nav class="nav-links"><a href="index.html" class="active">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="admin-products.html">Quản lý SP</a><a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a><span id="auth-area" class="auth-area"></span></nav></div></header>
   <main class="container">
-    <section class="hero">
-      <h1>Sách & Phụ kiện tối giản</h1>
-      <p>Gọn gàng, tinh tế cho góc học tập và làm việc của bạn.</p>
-      <a href="products.html" class="btn">Khám phá ngay</a>
-    </section>
-
-    <h2 style="margin-bottom: 16px;">Sản phẩm nổi bật</h2>
-    <div id="featured-products" class="grid-4">
-      <div class="state-box">Đang tải...</div>
-    </div>
+    <section class="hero"><h1>Sách & Phụ kiện tối giản</h1><p>Gọn gàng, tinh tế cho góc học tập và làm việc của bạn.</p><a href="products.html" class="btn">Khám phá ngay</a></section>
+    <div class="section-header"><h2>Sản phẩm nổi bật</h2><a href="products.html" style="color:var(--accent);font-weight:500;">Xem tất cả →</a></div>
+    <div id="featured-products" class="grid-4"></div>
   </main>
-
-  <footer class="site-footer">© 2027 Minio Store</footer>
+  <footer class="site-footer">© 2027 MINIO Store</footer>
   <script type="module" src="js/auth.js"></script>
 </body>
 </html>

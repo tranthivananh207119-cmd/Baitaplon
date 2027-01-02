@@ -1,31 +1,17 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đặt hàng - Minio</title>
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/orders.css" />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặt hàng — MINIO Store</title>
+  <link rel="stylesheet" href="css/global.css" /><link rel="stylesheet" href="css/auth.css" /><link rel="stylesheet" href="css/orders.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="logo">MINIO</a>
-      <nav class="nav-links"><a href="cart.html">Quay lại giỏ hàng</a></nav>
-    </div>
-  </header>
+  <header class="site-header"><div class="container navbar"><a href="index.html" class="logo">MINIO</a><nav class="nav-links"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="admin-products.html">Quản lý SP</a><a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a><span id="auth-area" class="auth-area"></span></nav></div></header>
   <main class="container">
-    <div class="panel">
-      <h2 style="margin-bottom:16px;">Thông tin giao hàng</h2>
-      <form id="checkout-form" class="form-grid">
-        <div><label>Người nhận</label><input id="co-name" required style="width:100%; padding:10px;" /></div>
-        <div><label>Số điện thoại</label><input id="co-phone" required style="width:100%; padding:10px;" /></div>
-        <div class="full"><label>Địa chỉ</label><input id="co-address" required style="width:100%; padding:10px;" /></div>
-        <div class="full"><strong>Tổng thanh toán: <span id="checkout-total">0₫</span></strong></div>
-        <div class="full"><button type="submit" class="btn">Xác nhận đặt hàng</button></div>
-      </form>
-    </div>
+    <a href="cart.html" class="btn btn-outline btn-sm" style="margin-bottom:16px;">← Quay lại giỏ hàng</a>
+    <div class="panel"><h2 style="margin-bottom:18px;">Thông tin giao hàng</h2><form id="checkout-form" class="form-grid"><div class="form-group"><label for="co-name">Người nhận</label><input id="co-name" required /></div><div class="form-group"><label for="co-phone">Số điện thoại</label><input id="co-phone" required /></div><div class="form-group full"><label for="co-address">Địa chỉ giao hàng</label><input id="co-address" required /></div><div class="form-group full"><strong>Tổng thanh toán: <span id="checkout-total" style="color:var(--accent);font-size:1.2rem;">0₫</span></strong></div><div class="full"><button type="submit" class="btn">Xác nhận đặt hàng</button></div></form></div>
   </main>
-  <script type="module" src="js/orders.js"></script>
+  <footer class="site-footer">© 2027 MINIO Store</footer>
+  <script type="module" src="js/auth.js"></script><script type="module" src="js/orders.js"></script>
 </body>
 </html>
