@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang cá nhân — ỐC Sên Shop</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/orders.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">ỐC Sên Shop</a>
+      <nav class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="admin-products.html">Quản lý SP</a>
+        <a href="cart.html">Giỏ hàng<span id="cart-badge" class="badge">0</span></a>
+        <span id="auth-area" class="auth-area"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container" id="profile-content" style="display:none;">
+      <section class="panel">
+        <div class="section-header">
+          <h2>Thông tin tài khoản</h2>
+          <a href="orders.html" class="btn btn-outline btn-sm">Đơn hàng của tôi</a>
+        </div>
+        <p><strong>Họ tên:</strong> <span id="info-fullname">—</span></p>
+        <p><strong>Email:</strong> <span id="info-email">—</span></p>
+        <p><strong>Vai trò:</strong> <span id="info-role">—</span></p>
+        <p><strong>Ngày tạo:</strong> <span id="info-created">—</span></p>
+        <p><strong>UID:</strong> <span id="info-uid">—</span></p>
+      </section>
+
+      <section class="panel">
+        <h2>Thống kê nhanh</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Sản phẩm đã đăng</span>
+            <span id="stat-products" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Đơn hàng đã đặt</span>
+            <span id="stat-orders" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tổng chi tiêu</span>
+            <span id="stat-spent" class="stat-value" style="color:var(--accent);">0₫</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Số lượng trong giỏ</span>
+            <span id="stat-cart" class="stat-value">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Cập nhật hồ sơ</h2>
+        <form id="profile-form" class="form-grid">
+          <div class="form-group">
+            <label for="profile-fullname">Họ tên</label>
+            <input type="text" id="profile-fullname" required />
+          </div>
+          <div class="form-group">
+            <label for="profile-email">Email</label>
+            <input type="email" id="profile-email" disabled />
+          </div>
+          <div class="full">
+            <div id="profile-error" class="error-msg"></div>
+            <button type="submit" class="btn">Lưu thay đổi</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2027 ỐC Sên Shop</div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

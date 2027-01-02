@@ -89,6 +89,7 @@ export function initAuthHeader() {
             ${escapeHTML(displayName)} ▾
           </button>
           <div id="account-dropdown" class="account-dropdown" role="menu">
+            <a href="profile.html" class="account-item" role="menuitem">Trang cá nhân</a>
             <a href="orders.html" class="account-item" role="menuitem">Quản lý đơn hàng</a>
             <button type="button" id="btn-logout" class="account-item account-logout" role="menuitem">Đăng xuất</button>
           </div>
