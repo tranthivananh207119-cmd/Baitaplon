@@ -1,10 +1,14 @@
 .hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 56px 24px;
-  text-align: center;
-  margin-bottom: 36px;
+    background-image: url("../images/958278922_1960059338340316_398330696871338941_n.png");
+      background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #fffaf2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 56px 24px;
+    text-align: center;
+    margin-bottom: 36px;
+    height: 300px;
 }
 
 .hero h1 { font-size: 2.2rem; margin-bottom: 12px; letter-spacing: -0.5px; }
@@ -54,6 +58,18 @@
 
 .error-msg { color: var(--accent); font-size: 0.88rem; margin-bottom: 12px; min-height: 20px; }
 
-@media (max-width: 480px) {
+@media (max-width: 720px) {
+  .hero {
+    background-image: url("../images/958084438_1181261654615705_927055645679549157_n.png");
+      background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #fffaf2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 56px 24px;
+    text-align: center;
+    margin-bottom: 36px;
+    height: 300px;
+}
   .hero h1 { font-size: 1.65rem; }
 }

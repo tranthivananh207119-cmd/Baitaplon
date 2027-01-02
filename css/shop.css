@@ -88,7 +88,39 @@
   border-radius: var(--radius);
   padding: 18px 20px;
 }
+/* HEADER FULL MÀN HÌNH */
+.site-header {
+    width: 100%;
+    background: #f0c9c8;
+}
 
+.navbar {
+    width: 100%;
+    max-width: none;
+    min-height: 75px;
+    padding: 10px 35px;
+    background: transparent;
+}
+
+/* MAIN FULL MÀN HÌNH */
+#main-content {
+    width: 100%;
+    max-width: none;
+    min-height: 700px;
+    margin: 0;
+    padding: 35px 0;
+
+    background-image: url("../images/957157741_1866396367601225_7116924085735434750_n.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.main-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 16px;
+}
 @media (max-width: 768px) {
   .detail-wrap { grid-template-columns: 1fr; }
 }

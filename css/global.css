@@ -1,3 +1,7 @@
+
+/* =====================================
+   1. BIẾN MÀU VÀ CẤU HÌNH CHUNG
+===================================== */
 :root {
   --primary: #1a1a1a;
   --accent: #d9534f;
@@ -8,6 +12,38 @@
   --border: #e5e7eb;
   --radius: 8px;
 }
+
+/* =====================================
+   2. RESET CSS
+===================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -17,27 +53,9 @@ img {
   min-width: 0;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
+/* =====================================
+   3. CONTAINER
+===================================== */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -45,23 +63,32 @@ a {
   padding: 0 16px;
 }
 
+/* =====================================
+   4. HEADER - FULL WIDTH
+===================================== */
 .site-header {
-  background: var(--surface);
+  width: 100%;
+  flex-shrink: 0;
+  background: #f0c9c8;
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
 }
 
-.navbar {
+.site-header .navbar {
+  width: 100%;
+  max-width: none;
+  min-height: 75px;
+  padding: 10px 35px;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 64px;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 10px 0;
+  background: transparent;
 }
 
 .logo {
@@ -91,6 +118,71 @@ a {
   flex-wrap: wrap;
 }
 
+/* =====================================
+   5. MAIN - FULL WIDTH
+===================================== */
+main {
+  width: 100%;
+  max-width: none;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nền ảnh chung cho phần thân */
+#main-content {
+  width: 100%;
+  max-width: none;
+  min-height: 700px;
+  padding: 30px;
+  background-image: url("../images/957157741_1866396367601225_7116924085735434750_n.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Các khung nội dung */
+#main-content .panel {
+  background: rgba(255, 255, 255, 0.82);
+  border: none;
+  box-shadow: none;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+/* =====================================
+   6. TRANG ĐĂNG NHẬP / ĐĂNG KÝ
+===================================== */
+.login-main,
+.register-main {
+  width: 100%;
+  max-width: none;
+  min-height: 700px;
+  margin: 0;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("../images/957157741_1866396367601225_7116924085735434750_n.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.login-main .auth-card,
+.register-main .auth-card {
+  width: 100%;
+  max-width: 430px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* =====================================
+   7. BUTTON
+===================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -106,8 +198,13 @@ a {
   transition: opacity 0.2s, transform 0.1s;
 }
 
-.btn:hover { opacity: 0.88; }
-.btn:active { transform: scale(0.98); }
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
 
 .btn-outline {
   background: transparent;
@@ -130,6 +227,9 @@ a {
   font-size: 0.85rem;
 }
 
+/* =====================================
+   8. BADGE
+===================================== */
 .badge {
   background: var(--accent);
   color: #fff;
@@ -140,26 +240,18 @@ a {
   font-weight: 700;
 }
 
-main {
-  flex: 1;
-  padding: 28px 0 56px;
-}
-
-.site-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
+/* =====================================
+   9. GRID SẢN PHẨM
+===================================== */
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
+/* =====================================
+   10. THÔNG BÁO
+===================================== */
 .state-box {
   text-align: center;
   padding: 40px 16px;
@@ -192,8 +284,13 @@ main {
   transform: translateY(0);
 }
 
-.toast.error { background: var(--accent); }
+.toast.error {
+  background: var(--accent);
+}
 
+/* =====================================
+   11. MODAL
+===================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -205,7 +302,9 @@ main {
   padding: 16px;
 }
 
-.modal-backdrop.open { display: flex; }
+.modal-backdrop.open {
+  display: flex;
+}
 
 .modal-box {
   background: var(--surface);
@@ -217,15 +316,151 @@ main {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
 }
 
-.modal-box h3 { margin-bottom: 10px; }
-.modal-box p { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-
-@media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+.modal-box h3 {
+  margin-bottom: 10px;
 }
 
-@media (max-width: 480px) {
-  .nav-links { gap: 12px; font-size: 0.88rem; }
-  .grid-4 { grid-template-columns: 1fr; }
+.modal-box p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* =====================================
+   12. FOOTER - FULL WIDTH
+===================================== */
+.site-footer {
+  width: 100%;
+  flex-shrink: 0;
+  background: #f0cfcf;
+  color: #050000;
+  margin-top: 0;
+  padding-top: 35px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  width: 100%;
+  max-width: 1140px;
+  margin: auto;
+  padding: 0 20px 30px;
+}
+
+.footer-logo {
+  width: 180px;
+  max-width: 100%;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.footer-intro {
+  color: #38080a;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-icon {
+  color: #490707;
+  font-size: 18px;
+  min-width: 20px;
+}
+
+.footer-contact-item p {
+  margin: 0;
+  color: #140101;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-contact-item strong {
+  color: #470a0a;
+}
+
+.footer-contact-item a {
+  color: #070001;
+}
+
+.footer-contact-item a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid #383838;
+  padding: 16px;
+  text-align: center;
+  color: #0f0101;
+  font-size: 15px;
+}
+.hero {
+    background-image: url("../images/958084438_1181261654615705_927055645679549157_n.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #fffaf2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 56px 24px;
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+/* =====================================
+   13. RESPONSIVE
+===================================== */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .site-header .navbar {
+    padding: 10px 16px;
+  }
+
+  .nav-links {
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .login-main,
+  .register-main {
+    min-height: 600px;
+    padding: 30px 16px;
+  }
+
+  .footer-logo {
+    width: 190px;
+  }
+
+  .footer-intro,
+  .footer-contact-item p {
+    font-size: 14px;
+  }
 }
