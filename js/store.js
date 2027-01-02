@@ -42,7 +42,8 @@ export function writeJSON(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
-if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
+const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+if (!savedProducts || savedProducts.includes("placehold.co")) {
   writeJSON(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
 }
 
